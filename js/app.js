@@ -1,16 +1,18 @@
-let limparTotal = document.getElementById("valor-total");
-limparTotal.textContent = '';
-let limparCarrinho = document.getElementById("lista-produtos");
-limparCarrinho.innerHTML = '';
 let totalGeral = 0;
+limpar()
 
 //Buscar Produto, Valor e Quantidade para incluir em uma lista
 function adicionar() {
 
-    
     // Recuperar valores: nome do produto, quantidade
     let produto = document.getElementById("produto").value;
     let quantidade = document.getElementById("quantidade").value;
+
+    // Validar se a quantidade está vazia ou se é um número zero ou negativo
+    if (!quantidade || quantidade <= 0) {
+        alert("Por favor, insira uma quantidade válida.");
+        return;
+    }
 
     // Separar o produto do valor dele
     let nomeProduto = produto.split("-")[0]; //Quero a primeira posiação que é o nome
@@ -36,11 +38,10 @@ function adicionar() {
 
     // Limpar o campo quantidade
     document.getElementById("quantidade").value = ''; 
-
 }
 
 function limpar() {
     totalGeral = 0;
-    document.getElementById("valor-total").textContent = '';
+    document.getElementById("valor-total").innerHTML = '';
     document.getElementById("lista-produtos").innerHTML = '';
 }
